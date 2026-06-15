@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sekure Parking — Parking Management &amp; Facility Services, DHA Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1318;
+    --bg-soft:#161D24;
+    --bg-alt:#F3F4F1;
+    --ink:#171C21;
+    --paper:#FFFFFF;
+    --muted:#7C8794;
+    --muted-light:#AEB7C2;
+    --line:#E3E5E1;
+    --line-dark:#28323B;
+    --blue:#2F6FE4;
+    --blue-deep:#1E4FB8;
+    --amber:#FFC233;
+    --shadow: 0 20px 50px -25px rgba(15,25,40,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;height:auto;}
+  a{color:inherit;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:"";
+    width:10px;height:10px;
+    background:var(--amber);
+    display:inline-block;
+    flex-shrink:0;
+  }
+  .eyebrow.on-dark{color:var(--amber);}
+
+  /* ---------- Hazard stripe divider — signature element ---------- */
+  .stripe{
+    height:12px;
+    background-image:repeating-linear-gradient(135deg,
+      var(--amber) 0 22px,
+      var(--ink) 22px 44px);
+  }
+  .stripe.thin{height:6px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(14,19,24,.0);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:22px 0;
+  }
+  header.scrolled{
+    background:rgba(14,19,24,.86);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 rgba(255,255,255,.06);
+    padding:14px 0;
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    text-decoration:none;
+    color:#fff;
+  }
+  .brand .mark{
+    width:42px;height:42px;
+    background:#fff;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+  .brand .mark img{width:30px;height:30px;object-fit:contain;}
+  .brand .word{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:.04em;
+    line-height:1.1;
+  }
+  .brand .word span{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    font-size:10px;
+    letter-spacing:.32em;
+    color:var(--amber);
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex;gap:34px;
+    font-size:14.5px;font-weight:500;
+    color:#D7DCE2;
+  }
+  .nav-links a{text-decoration:none;position:relative;padding:4px 0;margin-right:34px;}
+  .nav-links a:last-child{margin-right:0;}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-4px;
+    width:0;height:2px;background:var(--amber);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{
+    background:var(--amber);
+    color:#1A1300;
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:999px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(255,194,51,.6);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    background:#0B0F13 url('assets/hero.jpg') center/cover no-repeat;
+    color:#fff;
+    padding-bottom:70px;
+  }
+  .hero-overlay{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    background:
+      linear-gradient(180deg, rgba(8,11,15,.30) 0%, rgba(8,11,15,.7) 55%, rgba(7,10,13,.97) 100%),
+      linear-gradient(100deg, rgba(7,10,13,.97) 0%, rgba(7,10,13,.78) 38%, rgba(7,10,13,.42) 75%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;}
+  .hero h1{
+    font-size:clamp(40px,6.4vw,76px);
+    line-height:1.05;
+    max-width:880px;
+    color:#fff;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--amber);
+  }
+  .hero p.lead{
+    font-size:18px;
+    max-width:560px;
+    color:#CBD3DB;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-weight:600;font-size:15px;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(47,111,228,.55);}
+  .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px);}
+
+  .hero-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,.14);
+    padding-top:28px;
+    gap:24px;
+  }
+  .hero-stats .stat .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px;font-weight:700;color:#fff;
+    margin-bottom:6px;
+  }
+  .hero-stats .stat .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted-light);
+  }
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:104px 0;}
+  .section-head{
+    max-width:680px;margin-bottom:56px;
+  }
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);}
+  .section-head p{color:var(--muted);font-size:16.5px;margin-top:16px;max-width:600px;}
+  .bg-dark{background:var(--bg);color:#E7EAED;}
+  .bg-dark h2,.bg-dark h3,.bg-dark h4{color:#fff;}
+  .bg-dark .section-head p{color:var(--muted-light);}
+  .bg-alt{background:var(--bg-alt);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
+  }
+  .about-grid .img-wrap{
+    border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+    position:relative;
+  }
+  .about-grid .img-wrap::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;left:0;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+  }
+  .about-grid p{color:var(--muted);margin-bottom:18px;font-size:16px;}
+  .about-grid p strong{color:var(--ink);}
+
+  .vm-cards{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;
+  }
+  .vm-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .vm-card .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:14px;display:block;
+  }
+  .vm-card p{font-size:15.5px;color:var(--ink);font-weight:500;line-height:1.7;}
+  .vm-card::before{
+    content:"";position:absolute;top:0;left:30px;
+    width:34px;height:4px;background:var(--amber);
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+  }
+  .svc-card{
+    background:var(--bg-soft);
+    border-radius:18px;overflow:hidden;
+    border:1px solid var(--line-dark);
+    display:flex;flex-direction:column;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .svc-card:hover{transform:translateY(-6px);border-color:rgba(255,194,51,.35);}
+  .svc-card .img{height:210px;overflow:hidden;}
+  .svc-card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .svc-card:hover .img img{transform:scale(1.06);}
+  .svc-card .body{padding:28px 30px 32px;}
+  .svc-card .index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--amber);letter-spacing:.18em;margin-bottom:10px;
+  }
+  .svc-card h3{font-size:21px;margin-bottom:10px;}
+  .svc-card p{color:var(--muted-light);font-size:15px;margin-bottom:16px;}
+  .svc-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .svc-card li{
+    font-size:13.5px;color:#C7CFD7;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .svc-card li::before{
+    content:"";width:6px;height:6px;background:var(--blue);
+    margin-top:7px;flex-shrink:0;border-radius:1px;
+  }
+
+  /* ---------- LEADERSHIP ---------- */
+  .lead-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:24px;}
+  .lead-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:34px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .lead-card .avatar{
+    width:60px;height:60px;border-radius:14px;
+    background:linear-gradient(135deg,var(--blue),var(--blue-deep));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;
+  }
+  .lead-card .role{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);
+  }
+  .lead-card h3{font-size:21px;margin:2px 0 0;}
+  .lead-card .exp{
+    display:inline-flex;align-self:flex-start;
+    background:var(--bg-alt);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);
+  }
+  .lead-card p{color:var(--muted);font-size:14.5px;}
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px;}
+  .cert-card{
+    background:var(--bg-soft);border:1px solid var(--line-dark);border-radius:18px;
+    overflow:hidden;
+  }
+  .cert-card .img{aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line-dark);}
+  .cert-card .img img{width:100%;height:100%;object-fit:cover;object-position:top;}
+  .cert-card .body{padding:22px 24px;}
+  .cert-card .std{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:#fff;
+  }
+  .cert-card .scope{color:var(--muted-light);font-size:13.5px;margin-top:6px;}
+
+  .info-panel{
+    background:var(--bg-soft);border:1px solid var(--line-dark);border-radius:18px;
+    padding:8px 0;
+    overflow:hidden;
+  }
+  .info-row{
+    display:grid;grid-template-columns:240px 1fr;
+    padding:18px 32px;
+    border-bottom:1px solid var(--line-dark);
+    font-size:14.5px;
+    gap:24px;
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-row .k{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--amber);align-self:flex-start;padding-top:2px;
+  }
+  .info-row .v{color:#E7EAED;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start;}
+  .contact-grid h2{color:#fff;}
+  .contact-list{margin-top:34px;display:flex;flex-direction:column;gap:24px;}
+  .contact-item{display:flex;gap:18px;align-items:flex-start;}
+  .contact-item .ico{
+    width:46px;height:46px;border-radius:12px;background:rgba(255,194,51,.12);
+    border:1px solid rgba(255,194,51,.25);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amber);
+  }
+  .contact-item .ico svg{width:20px;height:20px;}
+  .contact-item .t{font-size:11.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-light);margin-bottom:4px;}
+  .contact-item .d{font-size:16px;color:#fff;}
+  .contact-item a{text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.25);}
+  .contact-item a:hover{border-color:var(--amber);color:var(--amber);}
+
+  .contact-card{
+    background:linear-gradient(160deg, rgba(47,111,228,.18), rgba(255,194,51,.06));
+    border:1px solid var(--line-dark);
+    border-radius:20px;padding:40px;
+  }
+  .contact-card h3{color:#fff;font-size:24px;margin-bottom:14px;}
+  .contact-card p{color:var(--muted-light);font-size:15px;margin-bottom:28px;}
+
+  footer{
+    border-top:1px solid var(--line-dark);
+    margin-top:88px;padding-top:32px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    font-size:13px;color:var(--muted-light);
+  }
+  footer .f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;}
+  footer .f-brand .mark{width:30px;height:30px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;}
+  footer .f-brand .mark img{width:20px;height:20px;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
+    .lead-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr;}
+    .vm-cards{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:28px;}
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+  }
+  @media (max-width:560px){
+    section{padding:72px 0;}
+    .container{padding:0 22px;}
+    .info-row{grid-template-columns:1fr;gap:6px;}
+    .hero{padding-bottom:48px;}
+    .hero-ctas{margin-bottom:44px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#top" class="brand">
+        <span class="mark"><img src="assets/logo.jpg" alt="Sekure Parking shield mark"></span>
+        <span class="word">SEKURE PARKING<span>FACILITY &amp; SECURITY SERVICES</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="eyebrow on-dark">Parking Management · Janitorial Services · DHA Lahore</div>
+      <h1>Securing every vehicle. <em>Sustaining</em> every standard.</h1>
+      <p class="lead">Sekure Parking designs, installs and operates secure parking facilities — and keeps them spotless. One partner for parking systems, on-site operations, and professional janitorial care.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Request a Proposal</a>
+        <a href="#services" class="btn btn-ghost">Explore Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="num">2020</div>
+          <div class="label">Founded in Lahore</div>
+        </div>
+        <div class="stat">
+          <div class="num">35+ yrs</div>
+          <div class="label">Founder&rsquo;s enterprise experience</div>
+        </div>
+        <div class="stat">
+          <div class="num">3 / 3</div>
+          <div class="label">ISO 9001 · 14001 · 45001</div>
+        </div>
+        <div class="stat">
+          <div class="num">DHA</div>
+          <div class="label">Lahore facilities under management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-alt">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="eyebrow">About Sekure Parking</div>
+          <h2 style="margin-bottom:22px;">Unlocking the true potential of your car park.</h2>
+          <p>Founded on <strong>10 March 2020</strong>, Sekure Parking was built on a simple commitment: adopt the highest standards in the industry, and back them with a team dedicated to implementing them every single day.</p>
+          <p>We provide turnkey solutions for car park facilities — supply, installation, testing, commissioning and technical support of on-street and off-street parking management, control and guidance systems, plus professional janitorial services that keep every facility hygienic and welcoming.</p>
+          <p>No two car parks have the same requirements. We develop customised, flexible operating strategies after a thorough analysis of each site — pairing the best emerging technologies with strategies that evolve as our clients&rsquo; needs do.</p>
+
+          <div class="vm-cards">
+            <div class="vm-card">
+              <span class="tag">Our Vision</span>
+              <p>To set the gold standard in facility operations — protecting clients&rsquo; vehicles with absolute integrity, while upholding the highest standards of hygiene and presentation through expert janitorial care.</p>
+            </div>
+            <div class="vm-card">
+              <span class="tag">Our Mission</span>
+              <p>To provide secure, efficiently managed parking facilities paired with exceptional janitorial services — through professional integrity, advanced safety measures, and uncompromising cleanliness.</p>
+            </div>
+          </div>
+        </div>
+        <div class="img-wrap reveal">
+          <img src="assets/about.jpg" alt="Sekure Parking facilitation centre in DHA Lahore">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="bg-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow on-dark">What We Do</div>
+        <h2>A complete range of turnkey parking &amp; facility solutions.</h2>
+        <p>From the equipment that controls a car park to the people who keep it spotless — every layer is managed under one roof, to one standard.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="svc-card reveal">
+          <div class="img"><img src="assets/svc-equipment.jpg" alt="Parking facilitation booth with access barrier"></div>
+          <div class="body">
+            <div class="index">01 — SYSTEMS</div>
+            <h3>Equipment Supply &amp; Installation</h3>
+            <p>Turnkey supply, installation, testing and commissioning of parking equipment and ancillary systems, backed by long-term reliability and technical support.</p>
+            <ul>
+              <li>On &amp; off-street parking management and guidance systems</li>
+              <li>Contactless and ticketless parking systems</li>
+              <li>Access control, electrical &amp; networking works</li>
+              <li>Design, consultancy and commissioning</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc-card reveal">
+          <div class="img"><img src="assets/svc-operations.jpg" alt="Control room monitoring CCTV camera feeds"></div>
+          <div class="body">
+            <div class="index">02 — OPERATIONS</div>
+            <h3>Operations &amp; Management</h3>
+            <p>Tailored operational strategies for shopping centres, commercial towers, residential and mixed-use developments — built to maximise efficiency and user experience.</p>
+            <ul>
+              <li>Site-specific operational plans &amp; HSE management</li>
+              <li>Traffic marshalling, flow &amp; diversion planning</li>
+              <li>Control room operations and monitoring</li>
+              <li>Revenue management, collection &amp; reporting</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc-card reveal">
+          <div class="img"><img src="assets/svc-janitorial.jpg" alt="Janitorial staff member with cleaning trolley"></div>
+          <div class="body">
+            <div class="index">03 — FACILITY CARE</div>
+            <h3>Janitorial Services</h3>
+            <p>Structured, site-specific cleaning programmes delivered by a trained workforce using industrial-grade, eco-friendly equipment — with rapid response when it matters.</p>
+            <ul>
+              <li>Scheduled daily, weekly &amp; deep-cleaning programmes</li>
+              <li>Trained workforce in hygiene &amp; safety standards</li>
+              <li>Quality assurance, audits &amp; inspections</li>
+              <li>Waste segregation, collection &amp; disposal</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc-card reveal">
+          <div class="img"><img src="assets/svc-eticket.jpg" alt="Handheld E-Ticket generator device"></div>
+          <div class="body">
+            <div class="index">04 — DIGITAL</div>
+            <h3>E-Ticket Solutions</h3>
+            <p>A smart, sustainable alternative to printed parking tickets — digitising the ticketing process to cut costs, lift efficiency and reduce paper waste.</p>
+            <ul>
+              <li>Paperless, handheld ticket generation</li>
+              <li>Lower operational &amp; printing costs</li>
+              <li>Faster, more convenient user experience</li>
+              <li>Supports environmental sustainability goals</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Leadership</div>
+        <h2>Decades of operational and HR command experience.</h2>
+        <p>Sekure Parking is led by professionals whose combined careers span more than a century of enterprise leadership, operations and human capital management.</p>
+      </div>
+
+      <div class="lead-grid">
+        <div class="lead-card reveal">
+          <div class="avatar">EN</div>
+          <div>
+            <div class="role">Founder &amp; Chief Executive Officer</div>
+            <h3>Mr. Ehtisham Naeem</h3>
+          </div>
+          <span class="exp">35+ years in business leadership</span>
+          <p>Provides the core vision and strategic direction behind Sekure Parking. His entrepreneurial journey spans the creation and management of multiple thriving enterprises, giving him a unique vantage point on operational resilience and market expansion — and the conviction to disrupt traditional parking and facility frameworks.</p>
+        </div>
+
+        <div class="lead-card reveal">
+          <div class="avatar">MS</div>
+          <div>
+            <div class="role">Director, Operations</div>
+            <h3>Maj. Muhammad Saleem (Retd.)</h3>
+          </div>
+          <span class="exp">37 years in corporate operations</span>
+          <p>Drives strategic execution, cross-functional alignment and scalable frameworks that power daily operations — turning complex business goals into streamlined, high-yield workflows that keep the organisation agile and resilient.</p>
+        </div>
+
+        <div class="lead-card reveal">
+          <div class="avatar">IM</div>
+          <div>
+            <div class="role">Director, HR &amp; Performance Capability</div>
+            <h3>Maj. Irfan Rafiq Malik (Retd.)</h3>
+          </div>
+          <span class="exp">39 years in strategic HR leadership</span>
+          <p>A Certified Human Resource Professional overseeing human capital management, corporate culture and organisational development — specialising in talent acquisition, compliance and data-driven retention strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe thin"></div>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="bg-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow on-dark">Certifications &amp; Documentation</div>
+        <h2>Independently certified to international management standards.</h2>
+        <p>Sekure Parking holds ISO certification for quality, occupational health &amp; safety, and environmental management — covering the provision of parking facilities for motor vehicles and janitorial services.</p>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card reveal">
+          <div class="img"><img src="assets/cert-9001.jpg" alt="ISO 9001:2015 Quality Management System certificate"></div>
+          <div class="body">
+            <div class="std">ISO 9001:2015</div>
+            <div class="scope">Quality Management System</div>
+          </div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="img"><img src="assets/cert-45001.jpg" alt="ISO 45001:2018 Occupational Health and Safety certificate"></div>
+          <div class="body">
+            <div class="std">ISO 45001:2018</div>
+            <div class="scope">Occupational Health &amp; Safety Management</div>
+          </div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="img"><img src="assets/cert-14001.jpg" alt="ISO 14001:2015 Environmental Management certificate"></div>
+          <div class="body">
+            <div class="std">ISO 14001:2015</div>
+            <div class="scope">Environmental Management System</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel reveal">
+        <div class="info-row"><div class="k">Legal Status</div><div class="v">Registered under the Partnership Act, 1932 — dated 10 March 2020</div></div>
+        <div class="info-row"><div class="k">Registered Address</div><div class="v">96/1, Sector R, Phase II, DHA Lahore</div></div>
+        <div class="info-row"><div class="k">Head Office</div><div class="v">T-67, Commercial Phase II, DHA Lahore</div></div>
+        <div class="info-row"><div class="k">NTN</div><div class="v">8134918-7</div></div>
+        <div class="info-row"><div class="k">PNTN</div><div class="v">P8134918-7</div></div>
+        <div class="info-row"><div class="k">EOBI</div><div class="v">BIA07034</div></div>
+        <div class="info-row"><div class="k">PESSI</div><div class="v">9-39-657</div></div>
+        <div class="info-row"><div class="k">Cities of Operation</div><div class="v">Lahore</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-dark">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="eyebrow on-dark">Get In Touch</div>
+          <h2>Let&rsquo;s talk about your facility.</h2>
+          <p style="color:var(--muted-light);margin-top:16px;max-width:480px;">Whether it&rsquo;s a shopping centre, commercial tower, residential development or mixed-use property — our team is ready to scope a tailored parking and janitorial solution.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <div class="t">Address</div>
+                <div class="d">T-67, Commercial Phase II, DHA Lahore, Pakistan</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.36 1.89.67 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.31 1.85.54 2.8.67A2 2 0 0 1 22 16.92Z"/></svg>
+              </span>
+              <div>
+                <div class="t">Phone</div>
+                <div class="d"><a href="tel:+924235707482">+92-42-35707482-3</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+              </span>
+              <div>
+                <div class="t">Email</div>
+                <div class="d"><a href="mailto:sekureparking718@gmail.com">sekureparking718@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>
+              </span>
+              <div>
+                <div class="t">Website</div>
+                <div class="d"><a href="https://www.sekureparking.com" target="_blank" rel="noopener">www.sekureparking.com</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <span class="eyebrow on-dark" style="margin-bottom:8px;">Request A Proposal</span>
+          <h3>Tell us about your facility</h3>
+          <p>Send the details of your site and requirements — our operations team will get back with a tailored scope and quotation.</p>
+          <a href="mailto:sekureparking718@gmail.com?subject=Proposal%20Request%20%E2%80%94%20Sekure%20Parking" class="btn btn-primary" style="width:100%;justify-content:center;">Email Sekure Parking</a>
+        </div>
+      </div>
+
+      <footer>
+        <div class="f-brand">
+          <span class="mark"><img src="assets/logo.jpg" alt="Sekure Parking shield mark"></span>
+          Sekure Parking
+        </div>
+        <div>&copy; 2026 Sekure Parking. Provision of Parking Facilities for Motor Vehicles &amp; Janitorial Services — DHA Lahore.</div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

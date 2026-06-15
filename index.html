@@ -396,6 +396,43 @@
   /* ---------- reveal on scroll ---------- */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
   .reveal.is-visible{opacity:1;transform:none;}
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:42px;
+    height:42px;
+    position:relative;
+    z-index:1001;
+}
+
+.nav-toggle span{
+    display:block;
+    width:28px;
+    height:3px;
+    background:#fff;
+    margin:5px auto;
+    transition:.3s;
+    border-radius:3px;
+}
+
+.nav-toggle.active span:nth-child(1){
+    transform:translateY(8px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2){
+    opacity:0;
+}
+
+.nav-toggle.active span:nth-child(3){
+    transform:translateY(-8px) rotate(-45deg);
+}
+
+.mobile-cta{
+    display:none;
+}
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none;}
     html{scroll-behavior:auto;}
@@ -403,14 +440,78 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:980px){
-    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
-    .lead-grid{grid-template-columns:1fr;}
-    .services-grid{grid-template-columns:1fr;}
-    .cert-grid{grid-template-columns:1fr;}
-    .vm-cards{grid-template-columns:1fr;}
-    .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:28px;}
-    .nav-links{display:none;}
-    .nav-toggle{display:block;}
+
+      .about-grid,
+      .contact-grid{
+          grid-template-columns:1fr;
+          gap:40px;
+      }
+
+      .lead-grid{
+          grid-template-columns:1fr;
+      }
+
+      .services-grid{
+          grid-template-columns:1fr;
+      }
+
+      .cert-grid{
+          grid-template-columns:1fr;
+      }
+
+      .vm-cards{
+          grid-template-columns:1fr;
+      }
+
+      .hero-stats{
+          grid-template-columns:repeat(2,1fr);
+          row-gap:28px;
+      }
+
+      .desktop-cta{
+          display:none;
+      }
+
+      .nav-toggle{
+          display:block;
+      }
+
+      .nav-links{
+          position:fixed;
+          top:0;
+          right:-100%;
+          width:280px;
+          height:100vh;
+          background:#0E1318;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          gap:24px;
+          transition:right .35s ease;
+          display:flex;
+          z-index:1000;
+          box-shadow:-10px 0 30px rgba(0,0,0,.35);
+      }
+
+      .nav-links.active{
+          right:0;
+      }
+
+      .nav-links a{
+          margin-right:0;
+          font-size:18px;
+      }
+
+      .mobile-cta{
+          display:inline-flex;
+          background:var(--amber);
+          color:#111;
+          padding:12px 48px;
+          border-radius:999px;
+          font-size:16px;
+          font-weight:600;
+          text-decoration:none;
+      }
   }
   @media (max-width:560px){
     section{padding:72px 0;}
@@ -426,18 +527,32 @@
 <header id="siteHeader">
   <div class="container">
     <nav>
-      <a href="#top" class="brand">
-        <span class="mark"><img src="assets/logo.jpg" alt="Sekure Parking shield mark"></span>
-        <span class="word">SEKURE PARKING<span>FACILITY &amp; SECURITY SERVICES</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a href="#contact" class="nav-cta">Get In Touch</a>
+        <a href="#top" class="brand">
+            <span class="mark">
+                <img src="assets/logo.jpg" alt="Sekure Parking shield mark">
+            </span>
+            <span class="word">
+                SEKURE PARKING
+                <span>FACILITY & SECURITY SERVICES</span>
+            </span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="mobile-cta">&nbsp;&nbsp; Get In Touch &nbsp;&nbsp;</a>
+        </div>
+
+        <a href="#contact" class="nav-cta desktop-cta">Get In Touch</a>
     </nav>
   </div>
 </header>
@@ -754,6 +869,20 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+    });
+});
 </script>
 
 </body>
